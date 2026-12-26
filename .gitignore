@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+
+# Personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Second line of defence only: standards and their data live in a separate
+# private repository and must never be placed here. See CONTRIBUTING.md.
+/norms/
+/sources/
+*.pdf
+*.docx
+*.djvu

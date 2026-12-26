@@ -1,0 +1,42 @@
+{
+  "name": "heatload-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Object-oriented TypeScript model for estimating the design heat load of rooms and buildings with simplified methods based on EN 12831-1:2017.",
+  "license": "MIT",
+  "author": "Olexii Bulhakov",
+  "repository": "github:bulhakovolexii/heatload-core",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "check:public": "node scripts/check-public.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:public",
+    "prepare": "node scripts/setup-hooks.mjs && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

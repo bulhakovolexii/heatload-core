@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "additionalDirectories": ["../heatload-norms"],
+    "deny": ["Edit(//ABSOLUTE/PATH/TO/heatload-norms/**)"]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run check)",
+      "Bash(npm run check:public)",
+      "Bash(npm run lint)",
+      "Bash(npm run format)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run build)",
+      "Bash(npm test)",
+      "Bash(npm test -- *)"
+    ],
+    "ask": ["Bash(npm install *)", "Bash(git push *)", "Edit(/package.json)"],
+    "deny": [
+      "Bash(npm publish *)",
+      "Bash(git commit --no-verify *)",
+      "Bash(git commit * --no-verify *)",
+      "Bash(git add -f *)",
+      "Bash(git add --force *)",
+      "Edit(/scripts/check-public.mjs)",
+      "Edit(/.githooks/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/check-public.mjs", "--hook"]
+          }
+        ]
+      }
+    ]
+  }
+}
