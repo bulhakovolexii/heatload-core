@@ -1,5 +1,12 @@
 export { default as AirLayer } from "./model/AirLayer.js";
 export type { AirLayerInput } from "./model/AirLayer.js";
+export { default as Building } from "./model/Building.js";
+export type {
+  BuildingInput,
+  BuildingPartInput,
+  BuildingWallInput,
+  HeatLossBreakdown,
+} from "./model/Building.js";
 export { default as Ceiling } from "./model/Ceiling.js";
 export type { CeilingInput } from "./model/Ceiling.js";
 export { default as Door } from "./model/Door.js";

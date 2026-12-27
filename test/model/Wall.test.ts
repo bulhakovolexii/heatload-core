@@ -111,7 +111,7 @@ describe("Wall U-value", () => {
 });
 
 describe("Wall area", () => {
-  const glazing = { area: 10, uFactor: 1.8 };
+  const glazing = { area: 10, uFactor: 1.8, thermalBridgeSupplement: 0 };
 
   it("equals the gross area without openings", () => {
     expect(new Wall(layered).area()).toBe(120);
@@ -123,7 +123,7 @@ describe("Wall area", () => {
   });
 
   it("is net of windows and doors, which it creates", () => {
-    const wall = new Wall({ ...layered, windows: [glazing], doors: [{ area: 2, uFactor: 2 }] });
+    const wall = new Wall({ ...layered, windows: [glazing], doors: [{ ...glazing, area: 2 }] });
 
     expect(wall.area()).toBe(108);
     expect(wall.windows[0]).toBeInstanceOf(Window);
@@ -138,8 +138,8 @@ describe("Wall area", () => {
   });
 
   it.each([
-    ["openings as large as the wall", { windows: [{ area: 120, uFactor: 1.8 }] }, "openings"],
-    ["openings larger than the wall", { doors: [{ area: 121, uFactor: 1.8 }] }, "openings"],
+    ["openings as large as the wall", { windows: [{ ...glazing, area: 120 }] }, "openings"],
+    ["openings larger than the wall", { doors: [{ ...glazing, area: 121 }] }, "openings"],
     ["an invalid gross area", { grossArea: 0 }, "grossArea"],
     ["a net area next to the gross one", { area: 100 }, "area"],
     ["windows that are not a list", { windows: glazing }, "windows"],

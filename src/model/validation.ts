@@ -12,6 +12,14 @@ export function requirePositive(value: unknown, name: string): number {
   return value;
 }
 
+/** Returns the value if it is a finite number, otherwise throws. */
+export function requireFinite(value: unknown, name: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new RangeError(`${name} must be a number, got ${show(value)}`);
+  }
+  return value;
+}
+
 /** Returns the value if it is a finite number, zero or above, otherwise throws. */
 export function requireNonNegative(value: unknown, name: string): number {
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
@@ -42,6 +50,17 @@ export function requireObject<T>(value: T, name: string): T {
     throw new RangeError(`${name} must be an object, got ${show(value)}`);
   }
   return value;
+}
+
+/** Throws if a list of openings is given where it would otherwise be ignored. */
+export function rejectOpenings(
+  input: { windows?: unknown; doors?: unknown },
+  names: readonly ("windows" | "doors")[],
+  owner: string,
+): void {
+  for (const name of names) {
+    if (input[name] !== undefined) throw new RangeError(`${owner} does not take ${name}`);
+  }
 }
 
 /** Quotes text, so that "0.2" is not mistaken for the number 0.2. */

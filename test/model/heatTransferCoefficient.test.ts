@@ -14,6 +14,7 @@ const outdoor = { temperatureFactor: 1, thermalBridgeSupplement: 0.2 };
 const floor = { area: 50, uFactor: 0.6, temperatureFactor: 0.4, thermalBridgeSupplement: 0.2 };
 const wall = { grossArea: 120, uFactor: 0.8, ...outdoor };
 const glazing = { area: 20, uFactor: 1.8 };
+const opening = { ...glazing, thermalBridgeSupplement: 0.2 };
 
 describe("heatTransferCoefficient", () => {
   it.each([
@@ -58,20 +59,20 @@ describe("heatTransferCoefficient", () => {
 
   it("of a wall includes its openings", () => {
     // Walls 100 + windows 40
-    expect(new Wall({ ...wall, windows: [glazing] }).heatTransferCoefficient()).toBeCloseTo(
+    expect(new Wall({ ...wall, windows: [opening] }).heatTransferCoefficient()).toBeCloseTo(
       140,
       10,
     );
   });
 
-  it("lets openings inherit the factor and the supplement of the wall", () => {
-    const [window] = new Wall({ ...wall, temperatureFactor: 0.5, windows: [glazing] }).windows;
+  it("lets openings inherit the temperature factor of the wall", () => {
+    const [window] = new Wall({ ...wall, temperatureFactor: 0.5, windows: [opening] }).windows;
 
     expect(window?.temperatureFactor()).toBe(0.5);
     expect(window?.heatTransferCoefficient()).toBeCloseTo(20, 10);
   });
 
-  it("lets an opening replace the inherited values", () => {
+  it("lets an opening have its own temperature factor", () => {
     const door = { ...glazing, temperatureFactor: 0.5, thermalBridgeSupplement: 0 };
 
     // 20 · 1.8 · 0.5
@@ -91,8 +92,14 @@ describe("heatTransferCoefficient", () => {
     }
   });
 
+  it("does not hand the supplement of the wall down to an opening", () => {
+    const input = { ...wall, windows: [glazing] };
+
+    expect(() => new Wall(input as unknown as WallInput)).toThrow("thermalBridgeSupplement");
+  });
+
   it("rejects an invalid factor of an opening instead of inheriting", () => {
-    const input = { ...wall, windows: [{ ...glazing, temperatureFactor: null }] };
+    const input = { ...wall, windows: [{ ...opening, temperatureFactor: null }] };
 
     expect(() => new Wall(input as unknown as WallInput)).toThrow("temperatureFactor");
   });

@@ -22,7 +22,7 @@ is linked from the doc comment of the code.
 ## Stage 2: methods
 
 - [x] `Floor`, `Ceiling` and the temperature factor
-- [ ] `Building` method and result breakdown by part
+- [x] `Building` method and result breakdown by part
 - [ ] `Room` method
 - [ ] Apartment: adjacent heated and unheated spaces
 

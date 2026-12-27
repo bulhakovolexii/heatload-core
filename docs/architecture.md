@@ -47,6 +47,9 @@ HeatedSpace (abstract)    transmissionHeatLoss(), ventilationHeatLoss(), designH
 └── Building              simplified building method
 ```
 
+`HeatedSpace` will be extracted when `Room` is added; until then `Building` stands
+alone.
+
 `Room` and `Building` are two methods from two clauses. A building result is not
 assumed to equal the sum of its rooms.
 

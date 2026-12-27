@@ -72,9 +72,16 @@ factor, `V` volume, `n` air change rate, `c` the air constant above,
 
 `dU_p` is the part's own supplement if given, otherwise the building's.
 
-In the planned classes, step 1 is `heatTransferCoefficient()` of a part and steps
+In the classes, step 1 is `heatTransferCoefficient()` of a part and steps
 2 to 4 are `transmissionHeatLoss()`, `ventilationHeatLoss()` and
 `designHeatLoad()` of `Building`.
+
+A wall takes `grossArea`, which includes its windows and doors, and subtracts
+their areas to get its own `area`. Its `heatTransferCoefficient()` adds the
+openings back, each with its own U-value.
+
+`heatLossBreakdown()` gives `H_p · (Ti − Te)` summed by kind of part, with
+openings apart from walls, and the ventilation loss. The entries add up to `Q`.
 
 ## Hand-worked example
 
@@ -117,6 +124,13 @@ Agreed by the maintainer on 2026-12-27.
   Clause 8 does not say which to use for areas; this follows clause 7.3.2. The
   caller derives both from its plan. The model cannot detect a mix-up, so the
   doc comments must state it.
+- **Windows and doors.** They take an omitted `temperatureFactor` from their
+  wall, because the same space lies behind both. They take an omitted
+  `thermalBridgeSupplement` from the building, not from the wall: eq. (55) adds
+  it to every part, and a wall may have a value of its own.
+- **Windows outside a wall**, such as roof windows, are passed to the building
+  directly. The caller excludes their area from the ceiling.
+- **Empty envelope.** A building needs at least one envelope part.
 
 ## Open questions
 

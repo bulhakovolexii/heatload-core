@@ -5,14 +5,12 @@ import OpaquePart, { type ConstructionInput } from "./OpaquePart.js";
 import { requireArray, requireObject, requirePositive } from "./validation.js";
 import Window, { type WindowInput } from "./Window.js";
 
-type Inherited = "temperatureFactor" | "thermalBridgeSupplement";
-
-/** A window or door of a wall. Takes the omitted values from the wall. */
-export type OpeningInput = Omit<WindowInput & DoorInput, Inherited> &
-  Partial<Pick<EnvelopePartInput, Inherited>>;
+/** A window or door of a wall. Takes an omitted temperature factor from the wall. */
+export type OpeningInput = Omit<WindowInput & DoorInput, "temperatureFactor"> &
+  Partial<Pick<EnvelopePartInput, "temperatureFactor">>;
 
 export type WallInput = ConstructionInput &
-  Pick<EnvelopePartInput, Inherited> & {
+  Pick<EnvelopePartInput, "temperatureFactor" | "thermalBridgeSupplement"> & {
     /** Area by external dimensions, including windows and doors, m² */
     grossArea: number;
     /** Not accepted: the net area is derived from `grossArea` */
@@ -44,8 +42,13 @@ export default class Wall extends OpaquePart {
   override heatTransferCoefficient(): number {
     return this.openings().reduce(
       (sum, opening) => sum + opening.heatTransferCoefficient(),
-      super.heatTransferCoefficient(),
+      this.opaqueHeatTransferCoefficient(),
     );
+  }
+
+  /** Heat transfer coefficient without windows and doors, W/K. Spec: docs/specs/building-simplified.md */
+  opaqueHeatTransferCoefficient(): number {
+    return super.heatTransferCoefficient();
   }
 
   private openings(): readonly EnvelopePart[] {
@@ -58,12 +61,11 @@ export default class Wall extends OpaquePart {
     create: (input: WindowInput & DoorInput) => Opening,
   ): readonly Opening[] {
     return requireArray(inputs, name).map((input, i) => {
-      const {
-        temperatureFactor = this.temperatureFactor(),
-        thermalBridgeSupplement = this.thermalBridgeSupplement(),
-        ...own
-      } = requireObject(input, `${name}[${String(i)}]`);
-      return create({ ...own, temperatureFactor, thermalBridgeSupplement });
+      const { temperatureFactor = this.temperatureFactor() } = requireObject(
+        input,
+        `${name}[${String(i)}]`,
+      );
+      return create({ ...input, temperatureFactor });
     });
   }
 }
