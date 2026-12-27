@@ -15,7 +15,7 @@ is linked from the doc comment of the code.
 - [ ] `room-simplified.md` from clause 7: same
 - [x] `parameters.md`: name, unit and meaning of each parameter the two methods
       take, **without values**
-- [ ] `u-value.md`: U-value of an opaque part from its layers (DSTU 9191:2022,
+- [x] `u-value.md`: U-value of an opaque part from its layers (DSTU 9191:2022,
       clause 5.1). Needed before `OpaquePart`
 - [x] Decide how ground contact and adjacent spaces enter the simplified methods
 
