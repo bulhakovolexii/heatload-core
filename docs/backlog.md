@@ -6,7 +6,7 @@ is linked from the doc comment of the code.
 ## Stage 0: foundation
 
 - [x] Tooling, public-content check, `Layer` as the style reference
-- [ ] `EnvelopePart`, `OpaquePart`, `Window`, `Door`, `Wall` with net area
+- [x] `EnvelopePart`, `OpaquePart`, `Window`, `Door`, `Wall` with net area
       (geometry and U-value only, no normative factors)
 
 ## Stage 1: specs (needs the purchased standard)

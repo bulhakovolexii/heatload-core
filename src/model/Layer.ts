@@ -17,7 +17,7 @@ export default class Layer {
     this.conductivity = requirePositive(inputData.conductivity, "conductivity");
   }
 
-  /** Thermal resistance, m²·K/W */
+  /** Thermal resistance, m²·K/W. Spec: docs/specs/u-value.md */
   thermalResistance(): number {
     return this.thickness / this.conductivity;
   }

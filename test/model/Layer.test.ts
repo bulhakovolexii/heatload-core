@@ -13,4 +13,16 @@ describe("Layer", () => {
 
     expect(() => new Layer(input)).toThrow(RangeError);
   });
+
+  it.each([0, -1, NaN, "0.5", undefined])("rejects %s as a conductivity", (conductivity) => {
+    const input = { thickness: 0.2, conductivity } as LayerInput;
+
+    expect(() => new Layer(input)).toThrow("conductivity");
+  });
+
+  it("shows that a number was given as text", () => {
+    const input = { thickness: "0.2", conductivity: 0.5 } as unknown as LayerInput;
+
+    expect(() => new Layer(input)).toThrow('got "0.2"');
+  });
 });
