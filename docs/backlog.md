@@ -11,7 +11,7 @@ is linked from the doc comment of the code.
 
 ## Stage 1: specs (needs the purchased standard)
 
-- [ ] `building-simplified.md` from clause 8: inputs, equations, validity limits
+- [x] `building-simplified.md` from clause 8: inputs, equations, validity limits
 - [ ] `room-simplified.md` from clause 7: same
 - [ ] `parameters.md`: name, unit and meaning of each parameter the two methods
       take, **without values**
