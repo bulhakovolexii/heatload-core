@@ -28,7 +28,12 @@ is linked from the doc comment of the code.
 
 ## Stage 3: verification and release
 
-- [ ] Cross-check against an independent implementation (python-hvac, MIT). It
-      implements the standard method, so agree on an expected difference first
-- [ ] Run private worked examples from the norms repository, outside this repo
+- [x] Cross-check against python-hvac (MIT, commit 9424756), 2026-12-27. It
+      implements the standard method, so inputs were chosen where both methods
+      must agree: no flat supplement on parts facing unheated spaces, equal air
+      change, no ground contact. 203 invented buildings agree within the agreed
+      0.1 W. This checks the arithmetic, not the choice of method. Ground contact
+      is not covered
+- Dropped 2026-12-27: private worked examples. The standard has none, and
+  CEN/TR 12831-2 could not be found
 - [ ] API docs, tag `v0.1.0` (GitHub only)
