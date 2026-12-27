@@ -105,6 +105,28 @@ All inputs are invented and are not recommendations.
 Variant: the floor has its own supplement of 0. Its `H` becomes
 50 · 0.6 · 0.4 = 12 W/K, the sum 172 W/K, `Q_T` 5160 W and `Q` **6180 W**.
 
+### Apartment
+
+Same temperatures and `dU`; `V = 150`, `n = 0.4`. One outside wall of 30 m²
+with a 5 m² window, a wall of 12 m² to an unheated stairwell with a 2 m² door, a
+floor over an unheated basement and a heated apartment above.
+
+| Part           | A           | U + dU          | f   | H, W/K |
+| -------------- | ----------- | --------------- | --- | ------ |
+| Outside wall   | 30 − 5 = 25 | 0.8 + 0.2 = 1.0 | 1   | 25     |
+| Window         | 5           | 1.8 + 0.2 = 2.0 | 1   | 10     |
+| Stairwell wall | 12 − 2 = 10 | 1.8 + 0.2 = 2.0 | 0.5 | 10     |
+| Entrance door  | 2           | 1.8 + 0.2 = 2.0 | 0.5 | 2      |
+| Floor          | 50          | 0.8 + 0.2 = 1.0 | 0.4 | 20     |
+| Ceiling        | 50          | 1.8 + 0.2 = 2.0 | 0   | 0      |
+
+1. Sum of `H` = 67 W/K, `Q_T` = 67 · 30 = 2010 W
+2. `Q_V` = 150 · 0.4 · 0.34 · 30 = 612 W
+3. `Q` = 2010 + 612 = **2622 W**
+
+Variant: the apartment above is taken as unheated, `f = 0.5`. The ceiling gives
+50 W/K, the sum is 117 W/K, `Q_T` 3510 W and `Q` **4122 W**.
+
 ## Project decisions
 
 Agreed by the maintainer on 2026-12-27.

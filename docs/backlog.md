@@ -24,7 +24,7 @@ is linked from the doc comment of the code.
 - [x] `Floor`, `Ceiling` and the temperature factor
 - [x] `Building` method and result breakdown by part
 - [ ] `Room` method
-- [ ] Apartment: adjacent heated and unheated spaces
+- [x] Apartment: adjacent heated and unheated spaces
 
 ## Stage 3: verification and release
 
