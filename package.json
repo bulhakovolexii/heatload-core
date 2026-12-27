@@ -1,6 +1,6 @@
 {
   "name": "heatload-core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Object-oriented TypeScript model for estimating the design heat load of rooms and buildings with simplified methods based on EN 12831-1:2017.",
   "license": "MIT",

@@ -45,6 +45,8 @@ house.heatLossBreakdown(); // W for walls, windows, doors, floors, ceilings, ven
 Areas use external dimensions and volumes internal ones. Results are in watts and
 are not rounded.
 
+All classes and inputs are described in [docs/api.md](docs/api.md).
+
 ### Apartments
 
 An apartment can be calculated as a small building. This extends the method, so
@@ -80,8 +82,6 @@ build runs during installation.
 ```sh
 npm install github:bulhakovolexii/heatload-core#v0.1.0
 ```
-
-No version has been tagged yet.
 
 ## Development
 

@@ -36,4 +36,5 @@ is linked from the doc comment of the code.
       is not covered
 - Dropped 2026-12-27: private worked examples. The standard has none, and
   CEN/TR 12831-2 could not be found
-- [ ] API docs, tag `v0.1.0` (GitHub only)
+- [x] API docs: `docs/api.md`
+- [ ] Tag `v0.1.0` (GitHub only)
