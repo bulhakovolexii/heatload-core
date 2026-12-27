@@ -9,10 +9,11 @@ import {
   type WallInput,
 } from "../../src/index.js";
 
+const boundary = { temperatureFactor: 1, thermalBridgeSupplement: 0 };
 const surfaces = { internalSurfaceCoefficient: 5, externalSurfaceCoefficient: 10 };
 const masonry = { thickness: 0.12, conductivity: 0.6 };
 const insulation = { thickness: 0.1, conductivity: 0.05 };
-const layered = { grossArea: 120, layers: [masonry, insulation], ...surfaces };
+const layered = { grossArea: 120, layers: [masonry, insulation], ...surfaces, ...boundary };
 
 describe("Wall U-value", () => {
   // Expected values: docs/specs/u-value.md, hand-worked example.
@@ -35,6 +36,7 @@ describe("Wall U-value", () => {
       grossArea: 120,
       layers: [masonry, insulation],
       internalSurfaceCoefficient: 5,
+      ...boundary,
     };
 
     // 0.2 + 0.2 + 2, without 1/10
@@ -53,7 +55,7 @@ describe("Wall U-value", () => {
   });
 
   it("uses a finished U-value as given", () => {
-    const wall = new Wall({ grossArea: 120, uFactor: 0.8 });
+    const wall = new Wall({ grossArea: 120, uFactor: 0.8, ...boundary });
 
     expect(wall.uFactor()).toBe(0.8);
     expect(wall.thermalResistance()).toBeCloseTo(1.25, 10);
@@ -75,10 +77,14 @@ describe("Wall U-value", () => {
   it.each([
     ["no layers", { ...layered, layers: [] }, "layers"],
     ["layers that are not a list", { ...layered, layers: "brick" }, "layers"],
-    ["neither layers nor a U-value", { grossArea: 120 }, "layers"],
+    ["neither layers nor a U-value", { grossArea: 120, ...boundary }, "layers"],
     ["layers together with a U-value", { ...layered, uFactor: 0.4 }, "uFactor"],
-    ["a surface coefficient with a U-value", { grossArea: 9, uFactor: 1, ...surfaces }, "uFactor"],
-    ["a zero U-value", { grossArea: 120, uFactor: 0 }, "uFactor"],
+    [
+      "a surface coefficient with a U-value",
+      { grossArea: 9, uFactor: 1, ...surfaces, ...boundary },
+      "uFactor",
+    ],
+    ["a zero U-value", { grossArea: 120, uFactor: 0, ...boundary }, "uFactor"],
     [
       "no indoor coefficient",
       { ...layered, internalSurfaceCoefficient: undefined },

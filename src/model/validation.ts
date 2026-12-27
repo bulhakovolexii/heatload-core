@@ -12,6 +12,22 @@ export function requirePositive(value: unknown, name: string): number {
   return value;
 }
 
+/** Returns the value if it is a finite number, zero or above, otherwise throws. */
+export function requireNonNegative(value: unknown, name: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    throw new RangeError(`${name} must be zero or a positive number, got ${show(value)}`);
+  }
+  return value;
+}
+
+/** Returns the value if it is a number from 0 to 1, otherwise throws. */
+export function requireFraction(value: unknown, name: string): number {
+  if (requireNonNegative(value, name) > 1) {
+    throw new RangeError(`${name} must be from 0 to 1, got ${show(value)}`);
+  }
+  return value as number;
+}
+
 /** Returns the value if it is an array, otherwise throws. */
 export function requireArray<T>(value: readonly T[], name: string): readonly T[] {
   if (!Array.isArray(value)) {

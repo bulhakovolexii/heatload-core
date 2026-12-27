@@ -1,17 +1,25 @@
 import Door, { type DoorInput } from "./Door.js";
 import type EnvelopePart from "./EnvelopePart.js";
+import type { EnvelopePartInput } from "./EnvelopePart.js";
 import OpaquePart, { type ConstructionInput } from "./OpaquePart.js";
 import { requireArray, requireObject, requirePositive } from "./validation.js";
 import Window, { type WindowInput } from "./Window.js";
 
-export type WallInput = ConstructionInput & {
-  /** Area by external dimensions, including windows and doors, m² */
-  grossArea: number;
-  /** Not accepted: the net area is derived from `grossArea` */
-  area?: never;
-  windows?: readonly WindowInput[];
-  doors?: readonly DoorInput[];
-};
+type Inherited = "temperatureFactor" | "thermalBridgeSupplement";
+
+/** A window or door of a wall. Takes the omitted values from the wall. */
+export type OpeningInput = Omit<WindowInput & DoorInput, Inherited> &
+  Partial<Pick<EnvelopePartInput, Inherited>>;
+
+export type WallInput = ConstructionInput &
+  Pick<EnvelopePartInput, Inherited> & {
+    /** Area by external dimensions, including windows and doors, m² */
+    grossArea: number;
+    /** Not accepted: the net area is derived from `grossArea` */
+    area?: never;
+    windows?: readonly OpeningInput[];
+    doors?: readonly OpeningInput[];
+  };
 
 /** A wall with its windows and doors. */
 export default class Wall extends OpaquePart {
@@ -20,8 +28,8 @@ export default class Wall extends OpaquePart {
 
   constructor(inputData: WallInput) {
     super({ ...inputData, area: readGrossArea(inputData) });
-    this.windows = createOpenings(inputData.windows, "windows", (input) => new Window(input));
-    this.doors = createOpenings(inputData.doors, "doors", (input) => new Door(input));
+    this.windows = this.createOpenings(inputData.windows, "windows", (input) => new Window(input));
+    this.doors = this.createOpenings(inputData.doors, "doors", (input) => new Door(input));
     if (this.area() <= 0) {
       throw new RangeError("openings must be smaller than grossArea");
     }
@@ -29,22 +37,38 @@ export default class Wall extends OpaquePart {
 
   /** Area net of windows and doors, m². Spec: docs/specs/building-simplified.md */
   override area(): number {
-    const openings: readonly EnvelopePart[] = [...this.windows, ...this.doors];
-    return openings.reduce((net, opening) => net - opening.area(), super.area());
+    return this.openings().reduce((net, opening) => net - opening.area(), super.area());
+  }
+
+  /** Heat transfer coefficient of the wall with its openings, W/K. Spec: docs/specs/building-simplified.md */
+  override heatTransferCoefficient(): number {
+    return this.openings().reduce(
+      (sum, opening) => sum + opening.heatTransferCoefficient(),
+      super.heatTransferCoefficient(),
+    );
+  }
+
+  private openings(): readonly EnvelopePart[] {
+    return [...this.windows, ...this.doors];
+  }
+
+  private createOpenings<Opening>(
+    inputs: readonly OpeningInput[] = [],
+    name: string,
+    create: (input: WindowInput & DoorInput) => Opening,
+  ): readonly Opening[] {
+    return requireArray(inputs, name).map((input, i) => {
+      const {
+        temperatureFactor = this.temperatureFactor(),
+        thermalBridgeSupplement = this.thermalBridgeSupplement(),
+        ...own
+      } = requireObject(input, `${name}[${String(i)}]`);
+      return create({ ...own, temperatureFactor, thermalBridgeSupplement });
+    });
   }
 }
 
 function readGrossArea(input: WallInput): number {
   if (input.area !== undefined) throw new RangeError("a wall takes grossArea, not area");
   return requirePositive(input.grossArea, "grossArea");
-}
-
-function createOpenings<Input, Opening>(
-  inputs: readonly Input[] = [],
-  name: string,
-  create: (input: Input) => Opening,
-): readonly Opening[] {
-  return requireArray(inputs, name).map((input, i) =>
-    create(requireObject(input, `${name}[${String(i)}]`)),
-  );
 }

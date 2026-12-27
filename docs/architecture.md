@@ -35,7 +35,8 @@ the verified specs, not by this file.
 ```
 EnvelopePart (abstract)   area(), uFactor(), temperatureFactor(), heatTransferCoefficient()
 ├── OpaquePart            has Layer[] and AirLayer[], or a given U-value
-│   ├── Wall              has Window[] and Door[]; area() is net of openings
+│   ├── Wall              has Window[] and Door[]; area() is net of openings,
+│   │                     heatTransferCoefficient() includes them
 │   ├── Floor
 │   └── Ceiling
 ├── Window
